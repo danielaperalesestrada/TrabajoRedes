@@ -34,7 +34,7 @@ python setup.py build_ext --inplace --force
 cd ..
 ```
 
-## Ejecucion del proyecto
+## Ejecución del proyecto
 
 Abre cuatro terminales en `TrabajoRedes`. Arranca primero el servidor y luego ejecuta cada cliente en su propia terminal.
 
@@ -47,6 +47,6 @@ Abre cuatro terminales en `TrabajoRedes`. Arranca primero el servidor y luego ej
 
 Si el servidor muestra `1/3` o `2/3`, todavía está esperando al resto. Cuando complete la ronda, verás `medias enviadas a los 3 clientes`. Cada cliente mostrará sus resultados en la línea `TEST`. Para cerrar el servidor, presiona Ctrl+C.
 
-### Uso multiples computadoras
+### Uso de múltiples computadoras
 
 Prepara el cliente en cada PC y asegúrate de que todas tengan el mismo archivo `data/data.csv`. En los comandos de los clientes, cambia `127.0.0.1` por la IP del servidor. Puedes consultarla con `hostname -I` en la máquina que ejecuta el servidor. Usa un ID distinto en cada cliente (1, 2 y 3) y el mismo puerto en todos.
