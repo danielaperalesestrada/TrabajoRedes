@@ -127,7 +127,6 @@ int main(int argc, char *argv[]) {
 
     std::cout << std::unitbuf;
 
-    // Si un cliente se cae antes de recibir su respuesta, write() no debe matar al servidor
     signal(SIGPIPE, SIG_IGN);
 
     int ServerSocket = socket(PF_INET, SOCK_STREAM, IPPROTO_TCP);
@@ -136,7 +135,6 @@ int main(int argc, char *argv[]) {
         exit(EXIT_FAILURE);
     }
 
-    // Permite reiniciar el servidor sin esperar a que el SO libere el puerto
     int on = 1;
     setsockopt(ServerSocket, SOL_SOCKET, SO_REUSEADDR, &on, sizeof(on));
 
