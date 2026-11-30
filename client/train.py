@@ -10,7 +10,6 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "..", "client_tcp"))
 import tcp
 
-# Uso: python train.py id ip port
 if len(sys.argv) < 2 or sys.argv[1] not in ("1", "2", "3"):
     sys.exit("Uso: python train.py <id_cliente 1|2|3> [ip_servidor] [puerto]")
 CLIENT_ID = int(sys.argv[1])
@@ -53,7 +52,6 @@ y_mio = torch.from_numpy(y_train[mis_indices])
 loader = DataLoader(TensorDataset(X_mio, y_mio),batch_size=BATCH_SIZE,shuffle=True)
 
 
-# aqui comenzamos a setear el modelo
 torch.manual_seed(42) 
 model = Red(8) 
 capas = model.capas()
@@ -86,12 +84,9 @@ for epoch in range(1, EPOCHS + 1):
         loss.backward()
         optimizer.step()
 
-    # [C++] Intercambio con el servidor (una vez por epoca):
-    # 1) sacar las 4 matrices como float64 para C++
+   
     mats = [c.weight.detach().numpy().astype(np.float64) for c in capas]
-    # 2) abre socket, envia, espera las 4 medias, cierra socket
     medias = tcp.trasladar_matrices(IP, PORT, mats)
-    # 3) reemplazar los pesos de la red por las medias
     imprimir_matrices("Promedios recibidos del servidor", medias, epoch)
     with torch.no_grad():
         for c, M in zip(capas, medias):
@@ -124,6 +119,3 @@ if CLIENT_ID == CLIENTE_TEST:
         f"recall={recall:.4f}  f1={f1:.4f}"
     )
 
-#eval final
-#loss_te, acc_te = evaluar(X_test, y_test)
-#print(f"\n[Cliente {CLIENT_ID}] TEST  loss={loss_te:.4f}  acc={acc_te:.4f}  (n={len(y_test)})")
