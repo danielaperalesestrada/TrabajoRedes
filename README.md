@@ -48,7 +48,7 @@ Abre cuatro terminales en la raíz del proyecto. Arranca primero el servidor y l
 | Servidor | `./server/server 45000` |
 | Cliente 1 | `.venv-redes/bin/python client/train.py 1 127.0.0.1 45000` |
 | Cliente 2 | `.venv-redes/bin/python client/train.py 2 127.0.0.1 45000` |
-| Cliente 3 | `.venv-redes/bin/python client/train.py 3 127.0.0.1 45000` |
+| Cliente 3 | `.venv-redes/bin/python -u client/train.py 3 127.0.0.1 45000 | grep --line-buffered --color=never -E 'Cliente -> Servidor|Servidor -> Cliente|Epoca' ` |
 
 Si el servidor muestra `1/3` o `2/3`, todavía está esperando al resto. Cuando complete la ronda, verás `medias enviadas a los 3 clientes`. Los tres clientes muestran la pérdida y la accuracy sobre sus datos de entrenamiento. Solo el cliente 1 hace inferencia con los pesos promediados y muestra `TEST (n=1000)` con accuracy, precision, recall y F1. La accuracy incluye ambas clases. Las otras tres métricas toman `Diagnosis = 1` como clase positiva. Para cerrar el servidor, presiona Ctrl+C.
 
